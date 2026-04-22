@@ -1,60 +1,59 @@
 import {
-  IonButton,
-  IonContent,
-  IonHeader,
-  IonMenuButton,
-  IonPage,
   IonIcon,
-  IonTitle,
-  IonToolbar
-} from '@ionic/react';
-import './Home.css';
-import { heart } from 'ionicons/icons';
+  IonLabel,
+  IonRouterOutlet,
+  IonTabBar,
+  IonTabButton,
+  IonTabs
+} from "@ionic/react";
+
+import { Route, Redirect } from "react-router-dom";
+
+import Feed from "./home-tabs/Feed";
+import Favorites from "./home-tabs/Favorites";
+import Search from "./home-tabs/Search";
+
+import { bookOutline, searchOutline, starOutline } from "ionicons/icons";
 
 const Home: React.FC = () => {
+
+  const tabs = [
+    { name: 'Feed', tab: 'feed', url: '/app/home/feed', icon: bookOutline },
+    { name: 'Favorites', tab: 'favorites', url: '/app/home/favorites', icon: starOutline },
+    { name: 'Search', tab: 'search', url: '/app/home/search', icon: searchOutline },
+  ];
+
   return (
-    <IonPage>
-   
-      <IonHeader>
-        <IonToolbar>
-        
-          <IonMenuButton slot="start" />
-          <IonTitle>Home</IonTitle>
-        </IonToolbar>
-      </IonHeader>
+    <IonTabs>
 
+      <IonRouterOutlet>
+        <Route exact path="/app/home/feed">
+          <Feed />
+        </Route>
 
-      <IonContent fullscreen className="home-content">
-        
-      
-        <IonHeader collapse="condense">
-          <IonToolbar>
-            <IonTitle size="large">Home</IonTitle>
-          </IonToolbar>
-        </IonHeader>
+        <Route exact path="/app/home/favorites">
+          <Favorites />
+        </Route>
 
-       
-        <div className="home-container">
+        <Route exact path="/app/home/search">
+          <Search />
+        </Route>
 
-          <h2 className="home-title">Welcome</h2>
+        <Route exact path="/app/home">
+          <Redirect to="/app/home/feed" />
+        </Route>
+      </IonRouterOutlet>
 
-          <div className="button-group">
-            <IonButton expand="block">Default</IonButton>
+      <IonTabBar slot="bottom">
+        {tabs.map((item) => (
+          <IonTabButton key={item.tab} tab={item.tab} href={item.url}>
+            <IonIcon icon={item.icon} />
+            <IonLabel>{item.name}</IonLabel>
+          </IonTabButton>
+        ))}
+      </IonTabBar>
 
-            <IonButton expand="block" shape="round">
-              Round
-            </IonButton>
-
-            <IonButton expand="block">
-              <IonIcon slot="start" icon={heart} />
-              Like
-            </IonButton>
-          </div>
-
-        </div>
-
-      </IonContent>
-    </IonPage>
+    </IonTabs>
   );
 };
 
